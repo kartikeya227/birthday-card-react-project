@@ -1,0 +1,20 @@
+/* StoryPage11 specific styles */
+.story-card-11 {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.typewriter {
+  overflow: visible;
+  white-space: normal;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #f8b2d4 }
+}

@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom animations for birthday theme */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heart-beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #f8b2d4; }
+}
+
+.confetti-piece {
+  animation: confetti-fall 3s linear infinite;
+}
+
+.heart-beat {
+  animation: heart-beat 2s ease-in-out infinite;
+}
+
+.typewriter {
+  display: inline;
+  overflow: visible;
+  white-space: normal;
+}
+
+.typewriter-caret {
+  border-right: 2px solid #f8b2d4;
+  animation: blink-caret 1s step-end infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global text wrapping to prevent overflow in story text boxes */
+.text-softGray {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f8f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f8b2d4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f472b6;
+}
+
+/* Ken Burns effect for images */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.25) translate(10px, -10px);
+  }
+}
+
+.kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Animated border glow using conic-gradient */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-gradient {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+.border-glow {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#ffffffcc, #ffffffcc) padding-box,
+    conic-gradient(from var(--gradient-angle), rgba(248,178,212,0.8), rgba(230,230,250,0.8), rgba(255,215,0,0.6), rgba(248,178,212,0.8)) border-box;
+  animation: rotate-gradient 6s linear infinite;
+}
+
+/* Aurora background overlay */
+@keyframes aurora-move {
+  0% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+  50% {
+    transform: translate(10%, 5%) scale(1.1);
+  }
+  100% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+}
+
+.aurora-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  filter: blur(60px);
+  opacity: 0.25;
+  border-radius: 9999px;
+  animation: aurora-move 30s ease-in-out infinite;
+}
+
+.aurora-blob.pink { background: radial-gradient(circle at 30% 30%, #f8b2d4, transparent 60%); }
+.aurora-blob.lavender { background: radial-gradient(circle at 60% 40%, #e6e6fa, transparent 60%); animation-duration: 36s; }
+.aurora-blob.gold { background: radial-gradient(circle at 40% 60%, #ffd700, transparent 60%); animation-duration: 42s; }
+
+/* Top timeline progress bar */
+.timeline-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background: transparent;
+}
+.timeline-track {
+  height: 10px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+  border-radius: 9999px;
+  overflow: hidden;
+}
+@keyframes shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: 200% 0; }
+}
+.timeline-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f8b2d4, #e6e6fa, #ffd700);
+  border-radius: 9999px;
+  transition: width 400ms ease;
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #6b7280;
+  padding-top: 4px;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  background: #ffd700;
+  border: 2px solid #ffffffcc;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 6px rgba(255,215,0,0.25);
+}
+
+/* Milestone chips above the track */
+.timeline-milestone {
+  position: absolute;
+  top: 16px; /* sit just below the 10px track inside the wrapper */
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #374151; /* gray-700 */
+  background: linear-gradient(90deg, rgba(248,178,212,0.8), rgba(230,230,250,0.8));
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  cursor: pointer;
+  user-select: none;
+  z-index: 60;
+}
+.timeline-milestone:hover {
+  filter: brightness(1.05);
+}
+.timeline-milestone.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

@@ -1,0 +1,28 @@
+/* Styling hooks for FinalPage (kept minimal; most styles use Tailwind) */
+
+.final-page-wrapper {
+  position: relative;
+}
+
+/* Soft radial vignette overlay */
+.final-vignette::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0) 60%, rgba(0,0,0,0.08) 100%);
+  z-index: 0;
+}
+
+/* Candle emoji shimmer (dim when off) */
+.candle-emoji {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 6px rgba(255, 215, 0, 0.45));
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+.candle-emoji.off {
+  opacity: 0.45;
+  filter: none;
+}
+
+
