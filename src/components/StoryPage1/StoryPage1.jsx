@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import './StoryPage1.css';
 import NavButtons from '../common/NavButtons';
 import TypewriterText from '../common/TypewriterText';
+import PlaceholderImage from '../common/PlaceholderImage';
 
 const StoryPage1 = ({ goNext, goBack }) => {
   return (
@@ -23,15 +24,17 @@ const StoryPage1 = ({ goNext, goBack }) => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/80">
-              <div className="aspect-square bg-gradient-to-br from-pastelPink-100 to-lavender-100 rounded-2xl flex items-center justify-center text-8xl">
-                👶
+              <div className="relative">
+                <PlaceholderImage alt="Birth in Delhi" />
+                <img
+                  src="/images/story-01-birth-delhi.webp"
+                  alt="Birth in Delhi"
+                  className="absolute inset-0 w-full h-full rounded-2xl object-cover"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
-              <div className="absolute -top-4 -right-4 text-4xl animate-bounce">
-                💖
-              </div>
-              <div className="absolute -bottom-4 -left-4 text-3xl animate-pulse">
-                ✨
-              </div>
+              <div className="absolute -top-4 -right-4 text-4xl animate-bounce">💖</div>
+              <div className="absolute -bottom-4 -left-4 text-3xl animate-pulse">✨</div>
             </div>
           </motion.div>
 

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import './StoryPage15.css';
 import NavButtons from '../common/NavButtons';
 import TypewriterText from '../common/TypewriterText';
+import PlaceholderImage from '../common/PlaceholderImage';
 
 const StoryPage15 = ({ goNext, goBack }) => {
   return (
@@ -23,8 +24,9 @@ const StoryPage15 = ({ goNext, goBack }) => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/80">
-              <div className="aspect-square bg-gradient-to-br from-pastelPink-100 to-lavender-100 rounded-2xl flex items-center justify-center text-8xl">
-                👑
+              <div className="relative">
+                <PlaceholderImage alt="Alumni connection" />
+                <img src="/images/story-15-alumni-connection.webp" alt="Alumni connection" className="absolute inset-0 w-full h-full rounded-2xl object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               </div>
               <div className="absolute -top-4 -right-4 text-4xl animate-bounce">
                 💖
@@ -59,7 +61,7 @@ const StoryPage15 = ({ goNext, goBack }) => {
                 transition={{ duration: 1, delay: 1.3 }}
               >
                 <p>
-                  <TypewriterText text={"Her journey of leadership continued when she was chosen for Alcom 💼, the Alumni Committee of IIM Amritsar. Here, she strengthened connections, built bridges 🌉, and left her mark of grace 🌷"} />
+                  <TypewriterText text={"Her journey of leadership is continuing as she is being chosen for Alcom 💼, the Alumni Committee of IIM Amritsar. Here, she is strengthening connections, building bridges 🌉, and leaving her mark of grace 🌷. A lot more challenges are coming her way, but she is staying positive, giving her best, making a difference, learning continuously, and emerging as an amazing MBA finance professional 🎓. She is bringing laurels to her alma mater, her family, and herself ✨"} />
                 </p>
               </motion.div>
             </div>

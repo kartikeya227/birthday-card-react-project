@@ -441,8 +441,7 @@ ishika-birthday-card/
 - `src/components/StoryPageX/StoryPageX.jsx`: Per-scene content; uses consistent layout and animations; imports `NavButtons`.
 - `src/components/FinalPage/FinalPage.jsx`: Two-phase finale (here-we-are → happy birthday) with confetti and floating icons.
 - `src/index.css`: Tailwind directives, typewriter keyframes, custom globals.
-- `tailwind.config.js`: Pastel colors (`pastelPink`, `lavender`, `gold`), font families, simple keyframes.
- - `src/components/common/TypewriterText.jsx`: Reusable typewriter component used to reveal paragraphs across all story pages.
+- `tailwind.config.js`: Pastel colors (`pastelPink`, `lavender`, `gold`), font families, simple keyframes. - `src/components/common/TypewriterText.jsx`: Reusable typewriter component used to reveal paragraphs across all story pages.
  - `src/components/common/LottiePlayer.jsx`: Safe Lottie loader supporting inline JSON or URL; only renders if data present; respects reduced-motion.
  - `src/components/common/PlaceholderImage.jsx`: Minimal placeholder for stories until real images are added.
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import './StoryPage13.css';
 import TypewriterText from '../common/TypewriterText';
+import PlaceholderImage from '../common/PlaceholderImage';
 
 const StoryPage13 = ({ goNext, goBack }) => {
   return (
@@ -22,28 +23,9 @@ const StoryPage13 = ({ goNext, goBack }) => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/80">
-              <div className="aspect-square bg-gradient-to-br from-gold-100 to-pastelPink-100 rounded-2xl flex items-center justify-center text-8xl relative">
-                🏛️
-                <motion.div 
-                  className="absolute top-4 left-4 text-3xl"
-                  animate={{ 
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 180, 360]
-                  }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  🎓
-                </motion.div>
-                <motion.div 
-                  className="absolute bottom-4 right-4 text-3xl"
-                  animate={{ 
-                    y: [0, -10, 0],
-                    opacity: [0.7, 1, 0.7]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                >
-                  ⭐
-                </motion.div>
+              <div className="relative">
+                <PlaceholderImage alt="IIM Admission" />
+                <img src="/images/story-13-iim-admission.webp" alt="IIM Admission" className="absolute inset-0 w-full h-full rounded-2xl object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               </div>
               <div className="absolute -top-4 -right-4 text-4xl animate-bounce">
                 🎉
@@ -78,7 +60,7 @@ const StoryPage13 = ({ goNext, goBack }) => {
                 transition={{ duration: 1, delay: 1.3 }}
               >
                 <p>
-                  <TypewriterText text={"The hard work blossomed into success when Ishika was admitted to IIM Amritsar 🎉 It was one of India's finest business schools, and she entered with the sparkle of achievement in her eyes 💖"} />
+                  <TypewriterText text={"The hard work blossomed into success when Ishika was admitted to IIM Amritsar 🎉 It is one of India's finest business schools, and she entered with the sparkle of achievement in her eyes 💖"} />
                 </p>
               </motion.div>
 

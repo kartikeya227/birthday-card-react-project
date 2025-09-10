@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import './StoryPage2.css';
 import NavButtons from '../common/NavButtons';
 import TypewriterText from '../common/TypewriterText';
+import PlaceholderImage from '../common/PlaceholderImage';
 
 const StoryPage2 = ({ goNext, goBack }) => {
   return (
@@ -56,8 +57,14 @@ const StoryPage2 = ({ goNext, goBack }) => {
             transition={{ duration: 0.8, delay: 0.6 }}
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-2xl border border-white/80">
-              <div className="aspect-square bg-gradient-to-br from-pastelPink-100 to-lavender-100 rounded-2xl flex items-center justify-center text-8xl">
-                🧸
+              <div className="relative">
+                <PlaceholderImage alt="Toddler years" />
+                <img
+                  src="/images/story-02-toddler-years.webp"
+                  alt="Toddler years"
+                  className="absolute inset-0 w-full h-full rounded-2xl object-cover"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
               <div className="absolute -top-4 -right-4 text-4xl animate-bounce">
                 🌈
